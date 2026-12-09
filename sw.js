@@ -1,7 +1,7 @@
 // Guarda la app en el celular para que abra sin internet.
-// Si cambias index.html, sube el número de versión para que se actualice.
-const CACHE = 'misfinanzas-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+// Si cambias algún archivo, sube el número de versión para forzar la actualización.
+const CACHE = 'finanzas-v2';
+const FILES = ['./', './index.html', './core.js', './app.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
   self.skipWaiting();
@@ -17,6 +17,6 @@ self.addEventListener('fetch', e => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return r;
-    }).catch(() => caches.match(e.request))
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
